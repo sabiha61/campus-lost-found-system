@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 11, 2026 at 04:26 PM
+-- Generation Time: Nov 29, 2026 at 02:30 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -36,6 +36,50 @@ CREATE TABLE `activity_logs` (
   `details` text DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `activity_logs`
+--
+
+INSERT INTO `activity_logs` (`log_id`, `user_id`, `action`, `entity_type`, `entity_id`, `details`, `created_at`) VALUES
+(1, 3, 'Submitted feedback', 'feedback', 1, 'Rated item #6 (Blue Water Bottle) 4/5.', '2026-11-26 17:28:25');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `ai_matching_cache`
+--
+
+CREATE TABLE `ai_matching_cache` (
+  `cache_id` int(11) NOT NULL,
+  `source_item_id` int(11) NOT NULL,
+  `candidate_item_id` int(11) NOT NULL,
+  `source_item_hash` char(64) NOT NULL,
+  `candidate_item_hash` char(64) NOT NULL,
+  `match_score` tinyint(3) UNSIGNED NOT NULL,
+  `match_reason` text DEFAULT NULL,
+  `match_source` varchar(30) DEFAULT 'Groq AI',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `ai_matching_cache`
+--
+
+INSERT INTO `ai_matching_cache` (`cache_id`, `source_item_id`, `candidate_item_id`, `source_item_hash`, `candidate_item_hash`, `match_score`, `match_reason`, `match_source`, `created_at`, `updated_at`) VALUES
+(1, 5, 8, 'd42220e1f7c1c79fb4a7bb70fa6664b5c0dcc14c6bd9ef15bef0dcd08db9539b', 'a2710987483b04d211bc7a9ec29f1850c5ba9bc21bb6d2564a999408361989c6', 90, 'Same name, category, color, and location (classroom).', 'Groq AI', '2026-11-24 17:27:33', '2026-11-24 17:27:33'),
+(2, 5, 7, 'd42220e1f7c1c79fb4a7bb70fa6664b5c0dcc14c6bd9ef15bef0dcd08db9539b', 'bad146e8ed3484693cc1e0f3dbc249a9786c159fdfd425be0733d796c5712c40', 0, 'Different category and name.', 'Groq AI', '2026-11-24 17:27:33', '2026-11-24 17:27:33'),
+(3, 5, 2, 'd42220e1f7c1c79fb4a7bb70fa6664b5c0dcc14c6bd9ef15bef0dcd08db9539b', '68571d40cc4df8441fc2c0215966fddf2ca0bda6852d83873b1882505f431b90', 0, 'Different category and name.', 'Groq AI', '2026-11-24 17:27:33', '2026-11-24 17:27:33'),
+(4, 7, 4, 'bad146e8ed3484693cc1e0f3dbc249a9786c159fdfd425be0733d796c5712c40', 'e5455078d4da61d9a10bcbaa77718eebfa7ab9efb510b46ef83ceb1e46c1d547', 10, 'Both are in the Electronics category, but the reported item is a USB pen drive while the possible item is a watch, which are different types.', 'Groq AI', '2026-11-26 17:54:43', '2026-11-26 17:54:43'),
+(5, 7, 5, 'bad146e8ed3484693cc1e0f3dbc249a9786c159fdfd425be0733d796c5712c40', 'd42220e1f7c1c79fb4a7bb70fa6664b5c0dcc14c6bd9ef15bef0dcd08db9539b', 5, 'The reported item is an Electronics item, whereas the possible item is a Calculator; the categories differ and the descriptions do not match.', 'Groq AI', '2026-11-26 17:54:43', '2026-11-26 17:54:43'),
+(6, 7, 3, 'bad146e8ed3484693cc1e0f3dbc249a9786c159fdfd425be0733d796c5712c40', '9d6a77c49214630bd7e3c078feddd9b789f273bce99ad01653f828c1b34eb5c5', 0, 'The reported item is an Electronics item found in a computer lab, while the possible item is a water bottle found in the library; no common attributes.', 'Groq AI', '2026-11-26 17:54:43', '2026-11-26 17:54:43'),
+(7, 8, 5, 'a2710987483b04d211bc7a9ec29f1850c5ba9bc21bb6d2564a999408361989c6', 'd42220e1f7c1c79fb4a7bb70fa6664b5c0dcc14c6bd9ef15bef0dcd08db9539b', 90, 'Same name, category, location, and color.', 'Groq AI', '2026-11-26 17:55:19', '2026-11-26 17:55:19'),
+(8, 8, 4, 'a2710987483b04d211bc7a9ec29f1850c5ba9bc21bb6d2564a999408361989c6', 'e5455078d4da61d9a10bcbaa77718eebfa7ab9efb510b46ef83ceb1e46c1d547', 20, 'Same location but different name and category.', 'Groq AI', '2026-11-26 17:55:19', '2026-11-26 17:55:19'),
+(9, 8, 3, 'a2710987483b04d211bc7a9ec29f1850c5ba9bc21bb6d2564a999408361989c6', '9d6a77c49214630bd7e3c078feddd9b789f273bce99ad01653f828c1b34eb5c5', 5, 'No matching name, category, or location.', 'Groq AI', '2026-11-26 17:55:19', '2026-11-26 17:55:19'),
+(10, 2, 5, '68571d40cc4df8441fc2c0215966fddf2ca0bda6852d83873b1882505f431b90', 'd42220e1f7c1c79fb4a7bb70fa6664b5c0dcc14c6bd9ef15bef0dcd08db9539b', 10, 'Both items are found/lost in a classroom setting, but the names, categories, and descriptions differ significantly.', 'Groq AI', '2026-11-26 18:04:02', '2026-11-26 18:04:02'),
+(11, 2, 4, '68571d40cc4df8441fc2c0215966fddf2ca0bda6852d83873b1882505f431b90', 'e5455078d4da61d9a10bcbaa77718eebfa7ab9efb510b46ef83ceb1e46c1d547', 20, 'Both items are reported in a classroom location, but the item types and categories are unrelated.', 'Groq AI', '2026-11-26 18:04:02', '2026-11-26 18:04:02'),
+(12, 2, 3, '68571d40cc4df8441fc2c0215966fddf2ca0bda6852d83873b1882505f431b90', '9d6a77c49214630bd7e3c078feddd9b789f273bce99ad01653f828c1b34eb5c5', 5, 'Only the general location type (classroom vs library) is somewhat similar; all other attributes differ.', 'Groq AI', '2026-11-26 18:04:02', '2026-11-26 18:04:02');
 
 -- --------------------------------------------------------
 
@@ -76,6 +120,23 @@ CREATE TABLE `claims` (
   `claim_message` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `claims`
+--
+
+INSERT INTO `claims` (`claim_id`, `item_id`, `user_id`, `claim_date`, `claim_status`, `claim_message`) VALUES
+(1, 6, 3, '2026-11-11 20:51:57', 'Approved', 'This blue water bottle belongs to me. I lost it on campus recently. It has some personal marks that can help identify it. I can provide more details if needed. Please let me know how I can collect it.'),
+(2, 7, 3, '2026-11-16 18:39:47', 'Pending', 'I lost my pen drive on campus. It is a black USB flash drive containing my personal academic files and important documents. I believe someone may have found it and submitted it to the Lost & Found system. Please verify my claim and help me recover my pen drive. I can provide additional details to confirm ownership.');
+
+--
+-- Triggers `claims`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_after_claim_insert` AFTER INSERT ON `claims` FOR EACH ROW INSERT INTO activity_logs (user_id, action, entity_type, entity_id, details)
+VALUES (NEW.user_id, 'claim_submitted', 'claim', NEW.claim_id, CONCAT('Submitted claim for item #', NEW.item_id))
+$$
+DELIMITER ;
+
 -- --------------------------------------------------------
 
 --
@@ -90,6 +151,14 @@ CREATE TABLE `claim_verifications` (
   `verification_note` text DEFAULT NULL,
   `verified_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `claim_verifications`
+--
+
+INSERT INTO `claim_verifications` (`verification_id`, `claim_id`, `verified_by`, `verification_status`, `verification_note`, `verified_at`) VALUES
+(1, 1, 4, 'Approved', 'Demo approval for testing. Student\'s claim has been reviewed and approved.', '2026-11-12 14:34:44'),
+(2, 2, 4, 'Pending', 'Please provide the USB brand, storage capacity, and any unique identifying features so we can verify your ownership before approving the claim.\r\n\r\nThank you,\r\nCampusFind Admin Team', '2026-11-22 21:07:40');
 
 -- --------------------------------------------------------
 
@@ -106,6 +175,13 @@ CREATE TABLE `feedback` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ;
 
+--
+-- Dumping data for table `feedback`
+--
+
+INSERT INTO `feedback` (`feedback_id`, `user_id`, `item_id`, `rating`, `comment`, `created_at`) VALUES
+(1, 3, 6, 4, NULL, '2026-11-26 17:28:25');
+
 -- --------------------------------------------------------
 
 --
@@ -119,9 +195,11 @@ CREATE TABLE `items` (
   `category_id` int(11) DEFAULT NULL,
   `item_name` varchar(100) DEFAULT NULL,
   `location` varchar(150) DEFAULT NULL,
+  `color` varchar(100) DEFAULT NULL,
+  `brand` varchar(100) DEFAULT NULL,
   `item_date` date DEFAULT NULL,
   `post_type` enum('Lost','Found') DEFAULT NULL,
-  `status` varchar(20) DEFAULT 'active',
+  `status` varchar(20) NOT NULL DEFAULT 'Active',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -129,11 +207,16 @@ CREATE TABLE `items` (
 -- Dumping data for table `items`
 --
 
-INSERT INTO `items` (`item_id`, `description`, `user_id`, `category_id`, `item_name`, `location`, `item_date`, `post_type`, `status`, `created_at`) VALUES
-(1, 'Sample mobile phone lost on campus', NULL, 1, 'Samsung Mobile', 'Library', '2026-10-15', 'Lost', 'Returned', '2026-10-15 07:08:03'),
-(2, 'Sample student ID card found near classroom', NULL, 2, 'Student ID Card', 'Building A', '2026-10-15', 'Found', 'active', '2026-10-15 07:11:10'),
-(3, 'Sample blue bottle lost near library', NULL, 7, 'Blue Water Bottle', 'Central Library', '2026-10-16', 'Lost', 'Active', '2026-10-16 15:13:30'),
-(4, 'Sample watch found in classroom', NULL, 6, 'Watch', 'Classroom', '2026-11-04', 'Lost', 'Active', '2026-11-05 18:58:14');
+INSERT INTO `items` (`item_id`, `description`, `user_id`, `category_id`, `item_name`, `location`, `color`, `brand`, `item_date`, `post_type`, `status`, `created_at`) VALUES
+(1, 'Black mobile phone lost on campus', 1, 1, 'Samsung Mobile', 'Library', NULL, NULL, '2026-10-15', 'Lost', 'Returned', '2026-10-15 07:08:03'),
+(2, 'Student ID card found near classroom', 1, 2, 'Student ID Card', 'Building A', NULL, NULL, '2026-10-15', 'Found', 'Active', '2026-10-15 07:11:10'),
+(3, 'Blue bottle lost near library', NULL, 7, 'Blue Water Bottle', 'Central Library', NULL, NULL, '2026-10-16', 'Lost', 'Active', '2026-10-16 15:13:30'),
+(4, '4th floor classroom', NULL, 6, 'Watch', 'Classroom', NULL, NULL, '2026-11-04', 'Lost', 'Active', '2026-11-05 18:58:14'),
+(5, 'I lost my scientific calculator on campus. It is black in color and has a grey cover.', 2, 5, 'Scientific Calculator', 'Classroom (215)', NULL, NULL, '2026-11-10', 'Lost', 'Active', '2026-11-11 15:52:43'),
+(6, 'A blue water bottle was found on the campus. It is in good condition. The owner can identify it by providing the correct details.', 2, 7, 'Blue Water Bottle', 'Library', NULL, NULL, '2026-11-12', 'Found', 'Returned', '2026-11-11 17:07:01'),
+(7, 'A black USB pen drive was found near a computer in the university computer lab. The owner can claim it after providing proper identification and proof of ownership.', 2, 6, 'USB Pen Drive', 'Computer Lab(410)', NULL, NULL, '2026-11-14', 'Found', 'Active', '2026-11-15 22:01:50'),
+(8, 'A scientific calculator was found on the university campus. It is black in color and appears to be in good condition. The owner can contact me with proper identification to claim it.', 3, 5, 'Scientific Calculator', 'Classroom', NULL, NULL, '2026-11-10', 'Found', 'Active', '2026-11-23 15:26:00'),
+(9, 'A boxed book set titled \'Computer Networking\' by Russell Scott, featuring a white main cover with network diagrams, alongside a blue spine for \'Networking for Beginners\' and a red spine for \'Computer Networking Beginner\'s Guide\'.', 2, 3, 'Computer Networking Book Set', 'Library', NULL, NULL, '2026-11-25', 'Found', 'Active', '2026-11-26 18:36:36');
 
 -- --------------------------------------------------------
 
@@ -147,6 +230,17 @@ CREATE TABLE `item_images` (
   `image_path` varchar(255) NOT NULL,
   `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `item_images`
+--
+
+INSERT INTO `item_images` (`image_id`, `item_id`, `image_path`, `uploaded_at`) VALUES
+(1, 5, 'uploads/items/0161c82644d4f94dad8b756a7eab7173.png', '2026-11-11 15:52:43'),
+(2, 6, 'uploads/items/81c511a148b844d051754c8c5daafbcd.png', '2026-11-11 17:07:01'),
+(3, 7, 'uploads/items/2f98d4dc86cc1acb280aaca6ddf2817c.png', '2026-11-15 22:01:50'),
+(4, 8, 'uploads/items/4b68b3dbf1a12bba7e001ffc48b26fe0.png', '2026-11-23 15:26:00'),
+(5, 9, 'uploads/items/4d2da457f5898f4d2f70dae1db39fec1.png', '2026-11-26 18:36:36');
 
 -- --------------------------------------------------------
 
@@ -174,9 +268,18 @@ CREATE TABLE `notifications` (
   `user_id` int(11) NOT NULL,
   `title` varchar(100) NOT NULL,
   `message` text NOT NULL,
+  `type` varchar(30) NOT NULL DEFAULT 'info',
+  `related_id` int(11) DEFAULT NULL,
   `is_read` tinyint(1) DEFAULT 0,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `notifications`
+--
+
+INSERT INTO `notifications` (`notification_id`, `user_id`, `title`, `message`, `type`, `related_id`, `is_read`, `created_at`) VALUES
+(1, 3, 'Test Notification', 'This is a test notification.', 'info', 2, 1, '2026-11-22 21:28:17');
 
 -- --------------------------------------------------------
 
@@ -194,6 +297,22 @@ CREATE TABLE `return_records` (
   `returned_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `return_records`
+--
+
+INSERT INTO `return_records` (`return_id`, `claim_id`, `item_id`, `returned_to_user_id`, `returned_by_user_id`, `handover_note`, `returned_at`) VALUES
+(1, 1, 6, 3, 4, 'Demo approval for testing. Student\'s claim has been reviewed and approved.', '2026-11-12 14:34:44');
+
+--
+-- Triggers `return_records`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_after_return_insert` AFTER INSERT ON `return_records` FOR EACH ROW INSERT INTO activity_logs (user_id, action, entity_type, entity_id, details)
+VALUES (NEW.returned_by_user_id, 'item_returned', 'item', NEW.item_id, CONCAT('Item returned to user #', NEW.returned_to_user_id))
+$$
+DELIMITER ;
+
 -- --------------------------------------------------------
 
 --
@@ -206,6 +325,16 @@ CREATE TABLE `saved_items` (
   `item_id` int(11) NOT NULL,
   `saved_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `saved_items`
+--
+
+INSERT INTO `saved_items` (`saved_id`, `user_id`, `item_id`, `saved_at`) VALUES
+(2, 3, 4, '2026-11-15 19:36:42'),
+(3, 3, 2, '2026-11-15 19:36:44'),
+(4, 2, 7, '2026-11-16 05:42:50'),
+(5, 8, 7, '2026-11-17 16:45:17');
 
 -- --------------------------------------------------------
 
@@ -224,8 +353,64 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Real user records intentionally omitted for public repository safety.
--- Create test accounts through the application.
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`user_id`, `name`, `student_id`, `email`, `phone`, `password`, `role`) VALUES
+(1, 'Dipa', '2264', 'sabihadipa61@gmail.com', '01761614461', 'dipa_123', 'student'),
+(2, 'Sabiha Dipa', '41240202264', 'sabihadipa231@gmail.com', '01761614461', '$2y$10$loIrp7ovz46VnAcCy0gjhOa3IV30ykRlWM1TWTUWZTlw4Mzdhu1GW', 'student'),
+(3, 'Tazim', '002264', 'tazim123@gmail.com', '017xxxxxxxx', '$2y$10$HDTbidU81omMGCUA8hH6cONVPovw8dMjC3PiqudKYZghHmsgy3GEG', 'student'),
+(4, 'CampusFind Admin', 'ADMIN001', 'admin@campusfind.com', '01700000000', '$2y$10$A6xvUHs2H4OhPgdQVApJTeTog.hRDT.dZifB7.yuV.AgqKpmxCcjy', 'admin'),
+(8, 'Nusrat Jahan', '2254', 'nusratjahannusratjahan98@gmail.com', '01700000000', '$2y$10$XjjVAHFxFnNPEidwWNeiRuWWldZDCSz4ISUIfOUE83dq/zY9TBzG2', 'student');
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `vw_unclaimed_found_items`
+-- (See below for the actual view)
+--
+CREATE TABLE `vw_unclaimed_found_items` (
+`item_id` int(11)
+,`item_name` varchar(100)
+,`location` varchar(150)
+,`item_date` date
+,`category_name` varchar(50)
+,`reported_by` varchar(100)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `vw_user_activity_summary`
+-- (See below for the actual view)
+--
+CREATE TABLE `vw_user_activity_summary` (
+`user_id` int(11)
+,`name` varchar(100)
+,`student_id` varchar(30)
+,`total_posts` bigint(21)
+,`total_claims` bigint(21)
+,`items_recovered` bigint(21)
+,`avg_rating` decimal(5,1)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `vw_unclaimed_found_items`
+--
+DROP TABLE IF EXISTS `vw_unclaimed_found_items`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_unclaimed_found_items`  AS SELECT `i`.`item_id` AS `item_id`, `i`.`item_name` AS `item_name`, `i`.`location` AS `location`, `i`.`item_date` AS `item_date`, (select `c`.`category_name` from `categories` `c` where `c`.`category_id` = `i`.`category_id`) AS `category_name`, (select `u`.`name` from `users` `u` where `u`.`user_id` = `i`.`user_id`) AS `reported_by` FROM `items` AS `i` WHERE `i`.`post_type` = 'Found' AND `i`.`status` = 'Active' AND !exists(select 1 from `claims` `cl` where `cl`.`item_id` = `i`.`item_id` limit 1) ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `vw_user_activity_summary`
+--
+DROP TABLE IF EXISTS `vw_user_activity_summary`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_user_activity_summary`  AS SELECT `u`.`user_id` AS `user_id`, `u`.`name` AS `name`, `u`.`student_id` AS `student_id`, (select count(0) from `items` `i` where `i`.`user_id` = `u`.`user_id`) AS `total_posts`, (select count(0) from `claims` `c` where `c`.`user_id` = `u`.`user_id`) AS `total_claims`, (select count(0) from `return_records` `r` where `r`.`returned_to_user_id` = `u`.`user_id`) AS `items_recovered`, (select round(avg(`f`.`rating`),1) from `feedback` `f` where `f`.`user_id` = `u`.`user_id`) AS `avg_rating` FROM `users` AS `u` WHERE `u`.`role` = 'student' ;
 
 --
 -- Indexes for dumped tables
@@ -237,6 +422,13 @@ CREATE TABLE `users` (
 ALTER TABLE `activity_logs`
   ADD PRIMARY KEY (`log_id`),
   ADD KEY `fk_activity_user` (`user_id`);
+
+--
+-- Indexes for table `ai_matching_cache`
+--
+ALTER TABLE `ai_matching_cache`
+  ADD PRIMARY KEY (`cache_id`),
+  ADD UNIQUE KEY `unique_item_pair` (`source_item_id`,`candidate_item_id`);
 
 --
 -- Indexes for table `categories`
@@ -265,7 +457,7 @@ ALTER TABLE `claim_verifications`
 --
 ALTER TABLE `feedback`
   ADD PRIMARY KEY (`feedback_id`),
-  ADD KEY `fk_feedback_user` (`user_id`),
+  ADD UNIQUE KEY `unique_feedback_user_item` (`user_id`,`item_id`),
   ADD KEY `fk_feedback_item` (`item_id`);
 
 --
@@ -296,7 +488,7 @@ ALTER TABLE `item_matches`
 --
 ALTER TABLE `notifications`
   ADD PRIMARY KEY (`notification_id`),
-  ADD KEY `fk_notifications_user` (`user_id`);
+  ADD KEY `idx_notifications_user_read` (`user_id`,`is_read`);
 
 --
 -- Indexes for table `return_records`
@@ -332,7 +524,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `activity_logs`
 --
 ALTER TABLE `activity_logs`
-  MODIFY `log_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `log_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `ai_matching_cache`
+--
+ALTER TABLE `ai_matching_cache`
+  MODIFY `cache_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `categories`
@@ -344,13 +542,13 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT for table `claims`
 --
 ALTER TABLE `claims`
-  MODIFY `claim_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `claim_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `claim_verifications`
 --
 ALTER TABLE `claim_verifications`
-  MODIFY `verification_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `verification_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `feedback`
@@ -362,13 +560,13 @@ ALTER TABLE `feedback`
 -- AUTO_INCREMENT for table `items`
 --
 ALTER TABLE `items`
-  MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `item_images`
 --
 ALTER TABLE `item_images`
-  MODIFY `image_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `image_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `item_matches`
@@ -380,25 +578,25 @@ ALTER TABLE `item_matches`
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `return_records`
 --
 ALTER TABLE `return_records`
-  MODIFY `return_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `return_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `saved_items`
 --
 ALTER TABLE `saved_items`
-  MODIFY `saved_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `saved_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- Constraints for dumped tables
