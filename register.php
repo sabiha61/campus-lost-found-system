@@ -1,11 +1,15 @@
 <?php
 session_start();
 require "db.php";
+require_once "includes/csrf.php";
 
 $message = "";
 $messageType = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    // Stop fake requests from other websites
+    csrf_verify();
 
     $full_name = trim($_POST["full_name"] ?? "");
     $student_id = trim($_POST["student_id"] ?? "");
@@ -67,10 +71,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     PASSWORD_DEFAULT
                 );
 
+                // Role is always 'student' here. We never read a role from POST,
+                // so nobody can register themselves as admin.
                 $stmt = $conn->prepare(
                     "INSERT INTO users
-                    (name, student_id, email, phone, password)
-                    VALUES (?, ?, ?, ?, ?)"
+                    (name, student_id, email, phone, password, role)
+                    VALUES (?, ?, ?, ?, ?, 'student')"
                 );
 
                 if (!$stmt) {
@@ -117,181 +123,197 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <link rel="stylesheet" href="style.css">
 
-    <style>
-        body {
-            background: #ffffff;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        .register-container {
-            max-width: 500px;
-            margin: 50px auto;
-            padding: 30px;
-            background: #ffffff;
-            border: 1px solid #e8eef3;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(20, 48, 75, 0.08);
-        }
-
-        .register-container h1 {
-            color: #163253;
-            text-align: center;
-        }
-
-        .register-container p {
-            color: #203b59;
-            text-align: center;
-        }
-
-        .register-container input {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0 18px;
-            border: 1px solid #dce5ed;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
-
-        .register-container input:focus {
-            outline: none;
-            border-color: #159e99;
-            box-shadow: 0 0 5px rgba(21, 158, 153, 0.20);
-        }
-
-        .register-container label {
-            font-weight: 600;
-            color: #203047;
-        }
-
-        .register-container button {
-            width: 100%;
-            border: none;
-            cursor: pointer;
-            background: linear-gradient(135deg, #159e99, #087f91);
-            color: white;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-        }
-
-        .register-container button:hover {
-            background: linear-gradient(135deg, #108781, #086b7a);
-        }
-
-        .message {
-            padding: 12px;
-            margin-bottom: 18px;
-            border-radius: 6px;
-            text-align: center;
-        }
-
-        .success {
-            background: #d4edda;
-            color: #155724;
-        }
-
-        .error {
-            background: #f8d7da;
-            color: #721c24;
-        }
-
-        .register-container a {
-            color: #159e99;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .register-container a:hover {
-            color: #087f91;
-        }
-    </style>
+    <!-- Icons (Font Awesome via CDN) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
-<body>
+<body class="au-body">
 
-<div class="register-container">
+<div class="au-page">
 
-    <h1>Student Registration</h1>
+    <!-- Back to home (top left of the page) -->
+    <a href="index.php" class="au-home">
+        <i class="fa-solid fa-arrow-left"></i> Back to home
+    </a>
 
-    <p>Create your CampusFind account.</p>
+    <div class="au-card">
 
-    <?php if ($message !== ""): ?>
+        <!-- ===================== LEFT: photo window + glass box ===================== -->
+        <section class="au-window">
 
-        <div class="message <?= htmlspecialchars($messageType) ?>">
-            <?= htmlspecialchars($message) ?>
-        </div>
+            <div class="au-glass">
 
-    <?php endif; ?>
+                <a href="index.php" class="au-logo">
+                    <span class="au-logo-mark"><i class="fa-solid fa-magnifying-glass-location"></i></span>
+                    <span class="au-logo-text">Campus<b>Find</b></span>
+                </a>
 
-    <form method="POST" action="register.php">
+                <h2>Sign Up</h2>
+                <p>Join your campus lost &amp; found and help items find their way home.</p>
 
-        <label for="full_name">Full Name</label>
-        <input
-            type="text"
-            id="full_name"
-            name="full_name"
-            required
-        >
+                <ul class="au-glass-points">
+                    <li><i class="fa-solid fa-circle-check"></i> Search every lost &amp; found report</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Claims verified by the campus admin</li>
+                </ul>
 
-        <label for="student_id">Student ID</label>
-        <input
-            type="text"
-            id="student_id"
-            name="student_id"
-            required
-        >
+            </div>
 
-        <label for="email">Email</label>
-        <input
-            type="email"
-            id="email"
-            name="email"
-            required
-        >
+        </section>
 
-        <label for="phone">Phone</label>
-        <input
-            type="tel"
-            id="phone"
-            name="phone"
-            required
-        >
+        <!-- ===================== RIGHT: white panel ===================== -->
+        <main class="au-panel">
 
-        <label for="password">Password</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            minlength="8"
-            required
-        >
+            <div class="au-panel-head">
+                <span class="au-eyebrow">Student registration</span>
+                <h1>Let's get started</h1>
+                <p>Create your free CampusFind student account.</p>
+            </div>
 
-        <label for="confirm_password">Confirm Password</label>
-        <input
-            type="password"
-            id="confirm_password"
-            name="confirm_password"
-            minlength="8"
-            required
-        >
+            <?php if ($message !== ""): ?>
 
-        <button type="submit" class="primary-btn">
-            Create Account
-        </button>
+                <div class="au-alert au-alert-<?= htmlspecialchars($messageType, ENT_QUOTES, 'UTF-8') ?>" role="alert">
+                    <i class="fa-solid <?= $messageType === "success" ? "fa-circle-check" : "fa-circle-exclamation" ?>"></i>
+                    <span><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></span>
+                    <?php if ($messageType === "success"): ?>
+                        <a href="login.php" class="au-alert-link">Login now <i class="fa-solid fa-arrow-right"></i></a>
+                    <?php endif; ?>
+                </div>
 
-    </form>
+            <?php endif; ?>
 
-    <p style="margin-top:20px;">
-        Already have an account?
-        <a href="login.php">Login</a>
-    </p>
+            <form method="POST" action="register.php" class="au-form au-form-grid">
 
-    <p>
-        <a href="index.php">Back to Home</a>
-    </p>
+                <!-- CSRF token: proves this form came from our own site -->
+                <?= csrf_field() ?>
+
+                <div class="au-field au-span-2">
+                    <i class="fa-regular fa-user au-field-icon"></i>
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder=" "
+                        autocomplete="name"
+                        value="<?= htmlspecialchars($_POST["full_name"] ?? "", ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
+                    <label for="full_name">Full name</label>
+                </div>
+
+                <div class="au-field">
+                    <i class="fa-regular fa-id-card au-field-icon"></i>
+                    <input
+                        type="text"
+                        id="student_id"
+                        name="student_id"
+                        placeholder=" "
+                        value="<?= htmlspecialchars($_POST["student_id"] ?? "", ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
+                    <label for="student_id">Student ID</label>
+                </div>
+
+                <div class="au-field">
+                    <i class="fa-solid fa-phone au-field-icon"></i>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder=" "
+                        autocomplete="tel"
+                        value="<?= htmlspecialchars($_POST["phone"] ?? "", ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
+                    <label for="phone">Phone</label>
+                </div>
+
+                <div class="au-field au-span-2">
+                    <i class="fa-regular fa-envelope au-field-icon"></i>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder=" "
+                        autocomplete="email"
+                        value="<?= htmlspecialchars($_POST["email"] ?? "", ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
+                    <label for="email">Email address</label>
+                </div>
+
+                <div class="au-field au-field-pass au-span-2">
+                    <i class="fa-solid fa-lock au-field-icon"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder=" "
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                    <label for="password">Password</label>
+                    <button type="button" class="au-eye" data-target="password" aria-label="Show password">
+                        <i class="fa-regular fa-eye au-eye-show"></i>
+                        <i class="fa-regular fa-eye-slash au-eye-hide"></i>
+                    </button>
+                </div>
+
+                <div class="au-field au-field-pass au-span-2">
+                    <i class="fa-solid fa-lock au-field-icon"></i>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder=" "
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                    <label for="confirm_password">Confirm password</label>
+                    <button type="button" class="au-eye" data-target="confirm_password" aria-label="Show password">
+                        <i class="fa-regular fa-eye au-eye-show"></i>
+                        <i class="fa-regular fa-eye-slash au-eye-hide"></i>
+                    </button>
+                </div>
+
+                <p class="au-hint au-span-2">
+                    Password must be at least 8 characters. Use your real student details.
+                </p>
+
+                <button type="submit" class="au-submit au-span-2">
+                    Create account <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <p class="au-switch">
+                Already have an account?
+                <a href="login.php">Login now</a>
+                <span class="au-switch-sep">&middot;</span>
+                <a href="register_selection.php" class="au-switch-muted">Registration options</a>
+            </p>
+
+        </main>
+
+    </div>
 
 </div>
+
+<!-- Show / hide password: switches the input type between "password" and "text" -->
+<script>
+document.querySelectorAll(".au-eye").forEach(function (button) {
+    button.addEventListener("click", function () {
+        var input = document.getElementById(button.dataset.target);
+        var show = input.type === "password";
+
+        input.type = show ? "text" : "password";
+        button.classList.toggle("is-on", show);
+        button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+});
+</script>
 
 </body>
 </html>

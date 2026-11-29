@@ -1,2 +1,5 @@
-db.php
-campus_lost_found.zip
+# Secret keys - never upload
+.env
+
+# User uploaded photos
+uploads/
