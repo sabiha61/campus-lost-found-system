@@ -1,9 +1,4 @@
-
 <?php
-
-// ========================================
-// 1. PHP FALLBACK MATCHING
-// ========================================
 
 function getOldMatchingScore($item, $candidate)
 {
@@ -77,10 +72,6 @@ function getOldMatchingScore($item, $candidate)
 }
 
 
-// ========================================
-// 2. CREATE ITEM CONTENT HASH
-// ========================================
-
 function getMatchingItemHash($item)
 {
     $data = [
@@ -99,20 +90,20 @@ function getMatchingItemHash($item)
 }
 
 
-// ========================================
-// 3. GROQ AI MATCHING
-// ========================================
-
 function getGroqMatches($item, $candidates)
 {
-    $configPath = "D:/Compiler Design/campusfind_secrets/groq.php";
+    
+require_once __DIR__ . '/env.php';
 
-    if (!file_exists($configPath)) {
-        error_log("Groq config file not found.");
-        return null;
-    }
+$configPath = env('GROQ_CONFIG_PATH');
 
-    $config = require $configPath;
+if ($configPath === '' || !is_readable($configPath)) {
+    error_log("Groq config file not found or not readable.");
+    return null;
+}
+
+$config = require $configPath;
+
 
     $apiKey = $config['api_key'] ?? '';
     $model = $config['model'] ?? '';
@@ -261,10 +252,6 @@ Item data:
 }
 
 
-// ========================================
-// 4. SAVE GROQ RESULT IN CACHE
-// ========================================
-
 function saveMatchingCache(
     $conn,
     $sourceId,
@@ -320,11 +307,6 @@ function saveMatchingCache(
     return $success;
 }
 
-
-// ========================================
-// 5. GET VALID CACHED RESULT
-// ========================================
-
 function getMatchingCache(
     $conn,
     $sourceId,
@@ -365,9 +347,42 @@ function getMatchingCache(
 }
 
 
-// ========================================
-// 6. MAIN MATCHING FUNCTION WITH CACHE
-// ========================================
+function saveItemMatchRecord($conn, $item, $candidate, $score)
+{
+    if ($item['post_type'] === 'Lost') {
+        $lostId = (int)$item['item_id'];
+        $foundId = (int)$candidate['item_id'];
+    } else {
+        $lostId = (int)$candidate['item_id'];
+        $foundId = (int)$item['item_id'];
+    }
+
+    $stmt = $conn->prepare("
+        INSERT INTO item_matches
+            (lost_item_id, found_item_id, match_score, match_status)
+        VALUES (?, ?, ?, 'Pending')
+        ON DUPLICATE KEY UPDATE
+            match_score = VALUES(match_score)
+    ");
+
+    if (!$stmt) {
+        error_log("Item match prepare error: " . $conn->error);
+        return false;
+    }
+
+    $stmt->bind_param("iid", $lostId, $foundId, $score);
+
+    $success = $stmt->execute();
+
+    if (!$success) {
+        error_log("Item match save error: " . $stmt->error);
+    }
+
+    $stmt->close();
+
+    return $success;
+}
+
 
 function findPossibleMatches($conn, $item_id)
 {
@@ -452,10 +467,6 @@ function findPossibleMatches($conn, $item_id)
     $uncachedCandidates = [];
     $candidateMap = [];
 
-    // ====================================
-    // CHECK CACHE FIRST
-    // ====================================
-
     foreach ($candidates as $candidate) {
         $candidateId = (int)$candidate['item_id'];
 
@@ -484,10 +495,6 @@ function findPossibleMatches($conn, $item_id)
             $uncachedCandidates[] = $candidate;
         }
     }
-
-    // ====================================
-    // CALL GROQ ONLY FOR UNCACHED ITEMS
-    // ====================================
 
     if (!empty($uncachedCandidates)) {
         $aiMatches = getGroqMatches($item, $uncachedCandidates);
@@ -554,11 +561,7 @@ function findPossibleMatches($conn, $item_id)
             }
         }
 
-        // ====================================
-        // PHP FALLBACK FOR UNCACHED ITEMS
-        // THAT DID NOT RECEIVE VALID AI RESULTS
-        // ====================================
-
+       
         foreach ($uncachedCandidates as $candidate) {
             $id = (int)$candidate['item_id'];
 
@@ -582,12 +585,24 @@ function findPossibleMatches($conn, $item_id)
         }
     }
 
-    // Sort highest score first
-    usort($results, function ($a, $b) {
-        return $b['match_score'] <=> $a['match_score'];
-    });
+    
+// Sort highest score first
+usort($results, function ($a, $b) {
+    return $b['match_score'] <=> $a['match_score'];
+});
 
-    return array_slice($results, 0, 5);
+// Save matching relationships in database
+foreach ($results as $candidate) {
+    saveItemMatchRecord(
+        $conn,
+        $item,
+        $candidate,
+        (float)$candidate['match_score']
+    );
+}
+
+return array_slice($results, 0, 5);
+
 }
 
 ?>

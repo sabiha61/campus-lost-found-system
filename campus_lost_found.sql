@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 29, 2026 at 02:30 PM
+-- Generation Time: Dec 07, 2026 at 03:21 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -79,7 +79,9 @@ INSERT INTO `ai_matching_cache` (`cache_id`, `source_item_id`, `candidate_item_i
 (9, 8, 3, 'a2710987483b04d211bc7a9ec29f1850c5ba9bc21bb6d2564a999408361989c6', '9d6a77c49214630bd7e3c078feddd9b789f273bce99ad01653f828c1b34eb5c5', 5, 'No matching name, category, or location.', 'Groq AI', '2026-11-26 17:55:19', '2026-11-26 17:55:19'),
 (10, 2, 5, '68571d40cc4df8441fc2c0215966fddf2ca0bda6852d83873b1882505f431b90', 'd42220e1f7c1c79fb4a7bb70fa6664b5c0dcc14c6bd9ef15bef0dcd08db9539b', 10, 'Both items are found/lost in a classroom setting, but the names, categories, and descriptions differ significantly.', 'Groq AI', '2026-11-26 18:04:02', '2026-11-26 18:04:02'),
 (11, 2, 4, '68571d40cc4df8441fc2c0215966fddf2ca0bda6852d83873b1882505f431b90', 'e5455078d4da61d9a10bcbaa77718eebfa7ab9efb510b46ef83ceb1e46c1d547', 20, 'Both items are reported in a classroom location, but the item types and categories are unrelated.', 'Groq AI', '2026-11-26 18:04:02', '2026-11-26 18:04:02'),
-(12, 2, 3, '68571d40cc4df8441fc2c0215966fddf2ca0bda6852d83873b1882505f431b90', '9d6a77c49214630bd7e3c078feddd9b789f273bce99ad01653f828c1b34eb5c5', 5, 'Only the general location type (classroom vs library) is somewhat similar; all other attributes differ.', 'Groq AI', '2026-11-26 18:04:02', '2026-11-26 18:04:02');
+(12, 2, 3, '68571d40cc4df8441fc2c0215966fddf2ca0bda6852d83873b1882505f431b90', '9d6a77c49214630bd7e3c078feddd9b789f273bce99ad01653f828c1b34eb5c5', 5, 'Only the general location type (classroom vs library) is somewhat similar; all other attributes differ.', 'Groq AI', '2026-11-26 18:04:02', '2026-11-26 18:04:02'),
+(13, 5, 9, 'd42220e1f7c1c79fb4a7bb70fa6664b5c0dcc14c6bd9ef15bef0dcd08db9539b', 'daebe8112d585288de85c62ce5d20e8f55b0fe0348174bcc1177e6458e6cc119', 0, 'Different category, name, location, and description.', 'Groq AI', '2026-11-30 04:38:10', '2026-11-30 04:38:10'),
+(14, 14, 13, 'e413d94c5d24bfbc46d31906ffdba7bc765cfa1bc5b64fd8afab0269bd447218', '58d65bf5d84de5a108b4f2508b710aae6e137183d6e93b2b82a83997240c5153', 85, 'Same category (ID Card), similar name and description (blue header, photo), and both located in the Engineering building area.', 'Groq AI', '2026-12-06 19:00:34', '2026-12-06 19:30:12');
 
 -- --------------------------------------------------------
 
@@ -216,7 +218,28 @@ INSERT INTO `items` (`item_id`, `description`, `user_id`, `category_id`, `item_n
 (6, 'A blue water bottle was found on the campus. It is in good condition. The owner can identify it by providing the correct details.', 2, 7, 'Blue Water Bottle', 'Library', NULL, NULL, '2026-11-12', 'Found', 'Returned', '2026-11-11 17:07:01'),
 (7, 'A black USB pen drive was found near a computer in the university computer lab. The owner can claim it after providing proper identification and proof of ownership.', 2, 6, 'USB Pen Drive', 'Computer Lab(410)', NULL, NULL, '2026-11-14', 'Found', 'Active', '2026-11-15 22:01:50'),
 (8, 'A scientific calculator was found on the university campus. It is black in color and appears to be in good condition. The owner can contact me with proper identification to claim it.', 3, 5, 'Scientific Calculator', 'Classroom', NULL, NULL, '2026-11-10', 'Found', 'Active', '2026-11-23 15:26:00'),
-(9, 'A boxed book set titled \'Computer Networking\' by Russell Scott, featuring a white main cover with network diagrams, alongside a blue spine for \'Networking for Beginners\' and a red spine for \'Computer Networking Beginner\'s Guide\'.', 2, 3, 'Computer Networking Book Set', 'Library', NULL, NULL, '2026-11-25', 'Found', 'Active', '2026-11-26 18:36:36');
+(9, 'A boxed book set titled \'Computer Networking\' by Russell Scott, featuring a white main cover with network diagrams, alongside a blue spine for \'Networking for Beginners\' and a red spine for \'Computer Networking Beginner\'s Guide\'.', 2, 3, 'Computer Networking Book Set', 'Library', NULL, NULL, '2026-11-25', 'Found', 'Active', '2026-11-26 18:36:36'),
+(10, 'A pair of black wireless earbuds with stems, accompanied by their matching charging case featuring the Noise brand logo on top. The earbuds have silicone tips and a sleek, modern finish.', 2, 6, 'Wireless Earbuds', 'Central Library', NULL, NULL, '2026-11-29', 'Lost', 'Active', '2026-11-30 05:24:50'),
+(11, 'I misplaced my black Samsung phone around the library. It has a clear protective case and a small scratch near the lower-left corner. The screen was working when I last used it. [CF-DEMO-1-LOST]', 9, 1, 'Samsung Galaxy Phone', 'Central Library, 2nd Floor', 'Black', 'Samsung', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(12, 'An Android mobile was found on a chair near the cafeteria entrance. It looks dark grey or black and has a transparent case. There seems to be a tiny mark near one corner. The brand is not clearly visible. [CF-DEMO-1-FOUND]', 14, 1, 'Android Smartphone', 'Cafeteria Entrance', 'Dark Grey', 'Not sure', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23'),
+(13, 'I lost my university identity card after class. It was attached to a red neck strap. The card has a blue header and my photo on the left side. Please let me know if you find it. [CF-DEMO-2-LOST]', 10, 2, 'University Student ID', 'Engineering Building, Room 204', 'Blue and White', 'University', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(14, 'A campus ID card was picked up from the staircase. It has a blue design at the top and a photograph. No lanyard was attached when it was found. [CF-DEMO-2-FOUND]', 15, 2, 'Student Identity Card', 'Engineering Block Staircase', 'White with Blue', 'University', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23'),
+(15, 'I left a light-blue metal water flask somewhere near the computer labs. There is a small tree sticker on its side and a few dents around the bottom. It has a screw lid. [CF-DEMO-3-LOST]', 11, 7, 'Light Blue Water Flask', 'CSE Lab Corridor', 'Light Blue', 'Milton', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(16, 'Found a turquoise reusable bottle outside the lab rooms. It is made of metal, has a lid that twists closed, and a small nature-themed sticker. The bottom is slightly dented. [CF-DEMO-3-FOUND]', 16, 7, 'Reusable Water Bottle', 'Computer Lab Building, Ground Floor', 'Turquoise', 'Unknown', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23'),
+(17, 'My black Casio scientific calculator went missing after the mathematics lecture. It is an older model and I usually keep it inside a soft grey pouch. The back cover has a faded label. [CF-DEMO-4-LOST]', 12, 5, 'Casio Scientific Calculator', 'Lecture Room 305', 'Black', 'Casio', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(18, 'A black Casio calculator was left on a desk in the lecture hall. It has several scientific function keys and the protective slide cover is missing. No name could be seen on it. [CF-DEMO-4-FOUND]', 17, 5, 'Black Scientific Calculator', 'Main Lecture Hall', 'Black', 'Casio', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23'),
+(19, 'I cannot find my small brown leather wallet. It contains a few cards and some cash. There is a stitched line around the edges and the leather is worn at one corner. [CF-DEMO-5-LOST]', 13, 4, 'Leather Money Wallet', 'Main Gate Bus Queue', 'Tan Brown', 'Unknown', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(20, 'A compact dark-brown wallet was handed in after being seen near the campus bus stop. It has stitched edges and several card slots. The outside looks a little worn. [CF-DEMO-5-FOUND]', 18, 4, 'Brown Card Holder', 'Bus Stop Near Main Gate', 'Dark Brown', 'No visible brand', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23'),
+(21, 'I lost a small black USB memory stick, probably 32 GB. A short strip of white tape is wrapped around its body. It may have been left beside one of the desktop computers. [CF-DEMO-6-LOST]', 14, 6, 'SanDisk 32GB Flash Drive', 'Computer Lab 2', 'Black', 'SanDisk', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(22, 'A small black flash drive was found outside the computer laboratory. It has a little white marking or tape on the casing. The storage capacity and manufacturer are not known. [CF-DEMO-6-FOUND]', 9, 6, 'Black USB Memory Stick', 'Computer Lab Corridor', 'Black', 'Unclear', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23'),
+(23, 'I misplaced a silver metal wristwatch during an event at the auditorium. It has a round black face, thin silver hands and a linked metal strap. The clasp is a bit loose. [CF-DEMO-7-LOST]', 15, 7, 'Silver Analog Wristwatch', 'University Auditorium', 'Silver with Black Dial', 'Unknown', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(24, 'A round-faced watch with a steel-coloured bracelet was found in the lobby. Its dial is very dark and the strap is made of connected metal links. The clasp does not close tightly. [CF-DEMO-7-FOUND]', 10, 7, 'Metal Strap Watch', 'Seminar Hall Lobby', 'Steel Grey', 'Not visible', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23'),
+(25, 'I lost my white wireless earbuds and their small charging case. The case has a tiny grey mark on the front. I last remember using them while sitting in the cafeteria. [CF-DEMO-8-LOST]', 16, 6, 'White Bluetooth Earphones', 'Student Cafeteria', 'White', 'Unknown', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(26, 'A white charging case with two small wireless ear pieces inside was found on a sofa. There is a faint mark on the front of the case. No logo is visible. [CF-DEMO-8-FOUND]', 11, 6, 'Wireless Earbud Case', 'Common Room Sofa', 'Off White', 'Unknown', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23'),
+(27, 'I left a blue spiral-bound notebook in the reading area. It contains handwritten calculus and programming notes. A few pages near the back have folded corners. [CF-DEMO-9-LOST]', 17, 3, 'Blue Class Notes Notebook', 'Central Library Reading Area', 'Royal Blue', 'Unknown', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(28, 'Found a dark-blue notebook with metal spiral binding in a classroom. Most pages contain handwritten mathematics, formulas and some programming-related notes. Several pages are folded. [CF-DEMO-9-FOUND]', 12, 3, 'Spiral Study Notebook', 'CSE Classroom 401', 'Navy Blue', 'Unknown', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23'),
+(29, 'My dark navy backpack is missing. It has two main compartments and a small metal keychain attached to the front zipper. There may be a notebook and charger inside. [CF-DEMO-10-LOST]', 18, 7, 'Navy College Backpack', 'Campus Bus Stop', 'Navy Blue', 'Unknown', '2026-12-06', 'Lost', 'Active', '2026-12-06 18:37:23'),
+(30, 'A dark-blue backpack was brought to the security desk. It has multiple zipped sections and a small key ring hanging from the front zip. The owner should describe the contents to claim it. [CF-DEMO-10-FOUND]', 13, 7, 'Dark Blue School Bag', 'Main Campus Gate Security Desk', 'Deep Blue', 'Unknown', '2026-12-06', 'Found', 'Active', '2026-12-06 18:37:23');
 
 -- --------------------------------------------------------
 
@@ -240,7 +263,28 @@ INSERT INTO `item_images` (`image_id`, `item_id`, `image_path`, `uploaded_at`) V
 (2, 6, 'uploads/items/81c511a148b844d051754c8c5daafbcd.png', '2026-11-11 17:07:01'),
 (3, 7, 'uploads/items/2f98d4dc86cc1acb280aaca6ddf2817c.png', '2026-11-15 22:01:50'),
 (4, 8, 'uploads/items/4b68b3dbf1a12bba7e001ffc48b26fe0.png', '2026-11-23 15:26:00'),
-(5, 9, 'uploads/items/4d2da457f5898f4d2f70dae1db39fec1.png', '2026-11-26 18:36:36');
+(5, 9, 'uploads/items/4d2da457f5898f4d2f70dae1db39fec1.png', '2026-11-26 18:36:36'),
+(6, 10, 'uploads/items/2a44a6ad21c23d1740f00857bf72425d.png', '2026-11-30 05:24:50'),
+(7, 11, 'uploads/items/cf_demo_smartphone.jpg', '2026-12-06 19:30:01'),
+(8, 12, 'uploads/items/cf_demo_smartphone.jpg', '2026-12-06 19:30:01'),
+(9, 13, 'uploads/items/cf_demo_student_id_card.jpg', '2026-12-06 19:30:01'),
+(10, 14, 'uploads/items/cf_demo_student_id_card.jpg', '2026-12-06 19:30:01'),
+(11, 15, 'uploads/items/cf_demo_blue_water_bottle.jpg', '2026-12-06 19:30:01'),
+(12, 16, 'uploads/items/cf_demo_blue_water_bottle.jpg', '2026-12-06 19:30:01'),
+(13, 17, 'uploads/items/cf_demo_scientific_calculator.jpg', '2026-12-06 19:30:01'),
+(14, 18, 'uploads/items/cf_demo_scientific_calculator.jpg', '2026-12-06 19:30:01'),
+(15, 19, 'uploads/items/cf_demo_brown_wallet.jpg', '2026-12-06 19:30:01'),
+(16, 20, 'uploads/items/cf_demo_brown_wallet.jpg', '2026-12-06 19:30:01'),
+(17, 21, 'uploads/items/cf_demo_usb_drive.jpg', '2026-12-06 19:30:01'),
+(18, 22, 'uploads/items/cf_demo_usb_drive.jpg', '2026-12-06 19:30:01'),
+(19, 23, 'uploads/items/cf_demo_wrist_watch.jpg', '2026-12-06 19:30:01'),
+(20, 24, 'uploads/items/cf_demo_wrist_watch.jpg', '2026-12-06 19:30:01'),
+(21, 25, 'uploads/items/cf_demo_wireless_earbuds.jpg', '2026-12-06 19:30:01'),
+(22, 26, 'uploads/items/cf_demo_wireless_earbuds.jpg', '2026-12-06 19:30:01'),
+(23, 27, 'uploads/items/cf_demo_blue_notebook.jpg', '2026-12-06 19:30:01'),
+(24, 28, 'uploads/items/cf_demo_blue_notebook.jpg', '2026-12-06 19:30:01'),
+(25, 29, 'uploads/items/cf_demo_navy_backpack.jpg', '2026-12-06 19:30:01'),
+(26, 30, 'uploads/items/cf_demo_navy_backpack.jpg', '2026-12-06 19:30:01');
 
 -- --------------------------------------------------------
 
@@ -361,7 +405,17 @@ INSERT INTO `users` (`user_id`, `name`, `student_id`, `email`, `phone`, `passwor
 (2, 'Sabiha Dipa', '41240202264', 'sabihadipa231@gmail.com', '01761614461', '$2y$10$loIrp7ovz46VnAcCy0gjhOa3IV30ykRlWM1TWTUWZTlw4Mzdhu1GW', 'student'),
 (3, 'Tazim', '002264', 'tazim123@gmail.com', '017xxxxxxxx', '$2y$10$HDTbidU81omMGCUA8hH6cONVPovw8dMjC3PiqudKYZghHmsgy3GEG', 'student'),
 (4, 'CampusFind Admin', 'ADMIN001', 'admin@campusfind.com', '01700000000', '$2y$10$A6xvUHs2H4OhPgdQVApJTeTog.hRDT.dZifB7.yuV.AgqKpmxCcjy', 'admin'),
-(8, 'Nusrat Jahan', '2254', 'nusratjahannusratjahan98@gmail.com', '01700000000', '$2y$10$XjjVAHFxFnNPEidwWNeiRuWWldZDCSz4ISUIfOUE83dq/zY9TBzG2', 'student');
+(8, 'Nusrat Jahan', '2254', 'nusratjahannusratjahan98@gmail.com', '01700000000', '$2y$10$XjjVAHFxFnNPEidwWNeiRuWWldZDCSz4ISUIfOUE83dq/zY9TBzG2', 'student'),
+(9, 'CampusFind Demo Student 01', 'CFDEMO202601', 'demo.student01@campusfind.test', '01990000001', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student'),
+(10, 'CampusFind Demo Student 02', 'CFDEMO202602', 'demo.student02@campusfind.test', '01990000002', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student'),
+(11, 'CampusFind Demo Student 03', 'CFDEMO202603', 'demo.student03@campusfind.test', '01990000003', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student'),
+(12, 'CampusFind Demo Student 04', 'CFDEMO202604', 'demo.student04@campusfind.test', '01990000004', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student'),
+(13, 'CampusFind Demo Student 05', 'CFDEMO202605', 'demo.student05@campusfind.test', '01990000005', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student'),
+(14, 'CampusFind Demo Student 06', 'CFDEMO202606', 'demo.student06@campusfind.test', '01990000006', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student'),
+(15, 'CampusFind Demo Student 07', 'CFDEMO202607', 'demo.student07@campusfind.test', '01990000007', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student'),
+(16, 'CampusFind Demo Student 08', 'CFDEMO202608', 'demo.student08@campusfind.test', '01990000008', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student'),
+(17, 'CampusFind Demo Student 09', 'CFDEMO202609', 'demo.student09@campusfind.test', '01990000009', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student'),
+(18, 'CampusFind Demo Student 10', 'CFDEMO202610', 'demo.student10@campusfind.test', '01990000010', '$2y$10$n8MBmkjScA.oQQN/mOOw8OfaJ5xRroVDtuZ/ss1Ne0AlnqWFuzlbm', 'student');
 
 -- --------------------------------------------------------
 
@@ -530,7 +584,7 @@ ALTER TABLE `activity_logs`
 -- AUTO_INCREMENT for table `ai_matching_cache`
 --
 ALTER TABLE `ai_matching_cache`
-  MODIFY `cache_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `cache_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `categories`
@@ -560,13 +614,13 @@ ALTER TABLE `feedback`
 -- AUTO_INCREMENT for table `items`
 --
 ALTER TABLE `items`
-  MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `item_images`
 --
 ALTER TABLE `item_images`
-  MODIFY `image_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `image_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `item_matches`
@@ -596,7 +650,7 @@ ALTER TABLE `saved_items`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- Constraints for dumped tables

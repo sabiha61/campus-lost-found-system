@@ -9,6 +9,7 @@ if (!isset($_SESSION["user_id"])) {
 
 require "db.php";
 require_once "includes/matching.php";
+require_once "includes/csrf.php";
 
 $item_id = (int)($_GET["id"] ?? 0);
 $current_user_id = (int)$_SESSION["user_id"];
@@ -630,7 +631,7 @@ $images = $imageStmt->get_result();
                 method="POST"
                 class="claim-form"
             >
-
+             <?= csrf_field(); ?>
                 <input
                     type="hidden"
                     name="item_id"
